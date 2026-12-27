@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [gh-pages]
+  pull_request:
+  # Lets a monthly run check that CI still works when the repository is quiet.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: |
+          for file in */*.js; do
+            node --check "$file"
+          done
