@@ -1,18 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
-  <link rel="stylesheet" href="../common/grid.css" />
-  <title>WebGL Assignments</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGL experiments</title>
+  <meta name="description" content="Tessellation, painting, a small CAD tool, lighting and texture mapping, from a 2015 graphics course.">
+  <link rel="icon" href="https://www.ericschwabe.com/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="common/style.css">
+  <script src="common/theme.js"></script>
 </head>
 
 <body>
-  <h1>Interactive Computer Graphics with WebGL</h1>
-  <h3>Coursera Assignments</h3>
-  <p><a href="assignment5/">Assignment 5: Texture Mapping</a></p>
-  <p><a href="assignment4/">Assignment 4: Adding Lighting</a></p>
-  <p><a href="assignment3/">Assignment 3: Geometric CAD</a></p>
-  <p><a href="assignment2/">Assignment 2: Painting with the Mouse</a></p>
-  <p><a href="assignment1/">Assignment 1: Tessellation and Twist</a></p>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="https://www.ericschwabe.com/">Eric Schwabe</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="https://www.ericschwabe.com/">Projects</a>
+        <a href="https://www.ericschwabe.com/blog/">Blog</a>
+        <a href="https://www.ericschwabe.com/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">WebGL experiments</h1>
+      <p>Assignments from <em>Interactive Computer Graphics with WebGL</em>, a Coursera course I took in 2015. The code is <a href="https://github.com/eschwabe/graphics-webgl">on GitHub</a>.</p>
+    </div>
+
+    <ul class="tile-grid">
+      <li class="tile">
+        <img src="assignment5/preview.png" alt="" width="800" height="500">
+        <div class="tile__body">
+          <h2><a href="assignment5/">Texture mapping</a></h2>
+          <p>The lit CAD scene with checkerboard and Earth textures on the objects.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <img src="assignment4/preview.png" alt="" width="800" height="500">
+        <div class="tile__body">
+          <h2><a href="assignment4/">Adding lighting</a></h2>
+          <p>The CAD scene with two lights you can move and switch off.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <img src="assignment3/preview.png" alt="" width="800" height="500">
+        <div class="tile__body">
+          <h2><a href="assignment3/">Geometric CAD</a></h2>
+          <p>Build a scene from spheres, cones and cylinders.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <img src="assignment2/preview.png" alt="" width="800" height="500">
+        <div class="tile__body">
+          <h2><a href="assignment2/">Painting with the mouse</a></h2>
+          <p>Pick a color and drag on the canvas to draw.</p>
+        </div>
+      </li>
+      <li class="tile">
+        <img src="assignment1/preview.png" alt="" width="800" height="500">
+        <div class="tile__body">
+          <h2><a href="assignment1/">Tessellation and twist</a></h2>
+          <p>Split a triangle into smaller ones, then twist it around its center.</p>
+        </div>
+      </li>
+    </ul>
+  </main>
 </body>
 </html>

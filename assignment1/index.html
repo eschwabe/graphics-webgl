@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
-  <title>Assignment 1: Tessellation and Twist</title>
-
-  <link rel="stylesheet" href="../common/grid.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tessellation and twist - WebGL experiments</title>
+  <meta name="description" content="Split a triangle into smaller ones, then twist it around its center.">
+  <link rel="icon" href="https://www.ericschwabe.com/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../common/style.css">
+  <script src="../common/theme.js"></script>
 
   <script id="vertex-shader" type="x-shader/x-vertex">
   attribute vec4 vPosition;
@@ -30,47 +33,43 @@
   <script type="text/javascript" src="../common/initShaders.js"></script>
   <script type="text/javascript" src="../common/MV.js"></script>
   <script type="text/javascript" src="tessellation-and-twist.js"></script>
-
 </head>
 
 <body>
-  <div class="container">
-    <div class="first">
-      <canvas id="gl-canvas" width="512" height="512">
-        Canvas Not Supported!
-      </canvas>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="https://www.ericschwabe.com/">Eric Schwabe</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="https://www.ericschwabe.com/">Projects</a>
+        <a href="https://www.ericschwabe.com/blog/">Blog</a>
+        <a href="https://www.ericschwabe.com/about/">About</a>
+      </nav>
     </div>
-    <div class="first">
-      <h2>Controls</h2>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <p class="back"><a href="../">WebGL experiments</a></p>
+      <h1 class="page-title">Tessellation and twist</h1>
+      <p>Split a triangle into smaller ones, then twist it around its center.</p>
     </div>
 
-    <div class="first grid3">
-      <strong>Subdivision (Tessellation)</strong>
-    </div>
-    <div class="grid4">
-      <input id="steps" style="width:100%" type="range" min="0" max="10" value="5" onchange="inputUpdate(this)"></input>
-    </div>
-    <div class="grid4">
-      <span id="steps-text">5</span>
-    </div>
+    <div class="workspace">
+      <div class="stage">
+        <canvas id="gl-canvas" width="1024" height="1024">
+          Canvas not supported.
+        </canvas>
+      </div>
 
-    <div class="first grid3">
-      <strong>Rotation (Twist)</strong>
+      <div class="controls">
+        <section>
+          <h2>Controls</h2>
+          <label class="field"><span>Subdivision</span><input id="steps" type="range" min="0" max="10" value="5" onchange="inputUpdate(this)"><output id="steps-text">5</output></label>
+          <label class="field"><span>Twist</span><input id="angle" type="range" min="0" max="360" value="30" onchange="inputUpdate(this)"><output><span id="angle-text">30</span>&deg;</output></label>
+          <label class="field"><span>Gasket</span><input id="gasket" type="checkbox" onchange="inputUpdate(this)"></label>
+        </section>
+      </div>
     </div>
-    <div class="grid4">
-        <input id="angle" style="width:100%" type="range" min="0" max="360" value="30" onchange="inputUpdate(this)"></input>
-    </div>
-    <div class="grid4">
-      <span id="angle-text">30</span>&deg
-    </div>
-
-    <div class="first grid3">
-      <strong>Sierpinski Gasket</strong>
-    </div>
-    <div class="grid4">
-        <input id="gasket" type="checkbox" onchange="inputUpdate(this)"></input>
-    </div>
-
-  </div>
+  </main>
 </body>
 </html>
