@@ -16,7 +16,7 @@
   --text-muted: #5a5d66;
   --border: #dcdde2;
   --accent: #3434d6;
-  --accent-hover: #1f1f96;
+  --accent-soft: #ebebfb;
 
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -34,6 +34,7 @@
 
   --radius: 14px;
   --header: 3.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* theme.js always sets data-theme, from the saved choice or the OS. */
@@ -45,7 +46,7 @@
   --text-muted: #a9abb6;
   --border: #33353e;
   --accent: #ffe14d;
-  --accent-hover: #fff0a0;
+  --accent-soft: #2a2818;
 }
 
 *,
@@ -71,12 +72,12 @@ body {
 
 a {
   color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -117,34 +118,10 @@ main.container {
   color: var(--text);
   font-weight: 700;
   letter-spacing: -0.01em;
-  text-decoration: none;
 }
 
 .site-header__brand:hover {
   color: var(--accent);
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-size: var(--step--1);
-}
-
-.site-nav a {
-  padding-block: 0.6rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.site-nav a:hover {
-  color: var(--text);
-}
-
-@media (max-width: 26rem) {
-  .site-header__inner { gap: var(--space-3); }
-  .site-nav { gap: 0.8rem; }
 }
 
 .theme-toggle {
@@ -248,7 +225,7 @@ main.container {
 
 .tile h2 a {
   color: var(--text);
-  text-decoration: none;
+  font-weight: inherit;
 }
 
 /* Make the whole tile clickable via the title link. */
@@ -268,8 +245,37 @@ main.container {
   outline-offset: -2px;
 }
 
+.tile,
+.tile h2 a {
+  transition: background 0.3s, color 0.2s;
+}
+
+.tile:hover {
+  background: var(--accent-soft);
+}
+
 .tile:hover h2 a {
-  text-decoration: underline;
+  color: var(--accent);
+}
+
+/* Margins, not a transform: a transform would shrink the title link's click
+   area from the whole tile to the title. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile h2 {
+    transition: margin 0.35s var(--ease);
+  }
+
+  .tile:hover h2 {
+    margin-right: -0.4rem;
+    margin-left: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile h2 a {
+    transition: none;
+  }
 }
 
 .tile p {
