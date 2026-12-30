@@ -6,7 +6,7 @@ Guidance for coding agents working in this repository.
 
 Five WebGL 1 course assignments as static pages. There is no package manager, bundler or test suite.
 
-The default branch is `gh-pages`, and GitHub Pages serves it. Merging a change publishes it.
+The default branch is `main`, and GitHub Pages serves it. Merging a change publishes it.
 
 ## Commands
 
@@ -28,4 +28,4 @@ Check visual changes in a browser; the syntax check can't catch shader or render
 - Scripts are plain browser scripts that share globals, loaded in order by each page. Don't use modules or `import`.
 - Keep paths relative, because the site is served from a subfolder.
 
-Changes to `gh-pages` go through a pull request.
+Changes to `main` go through a pull request.
