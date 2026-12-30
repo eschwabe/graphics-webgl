@@ -21,6 +21,8 @@ Check visual changes in a browser; the syntax check can't catch shader or render
 
 - `index.html` links to the assignments.
 - `assignmentN/index.html` has the page, its controls and the GLSL shaders, in `<script type="x-shader/...">` tags. The `.js` file next to it has the logic.
+- `assignmentN/preview.png` is the 800x500 image for its tile on the main page.
+- `common/style.css` and `common/theme.js` match the look and saved theme of the main site, `eschwabe/eschwabe.github.io`. Keep the two in step.
 - `common/` is shared by every assignment, so test all five after changing it. `MV.js`, `initShaders.js` and `webgl-utils.js` came with the course; avoid editing them.
 
 ## Conventions

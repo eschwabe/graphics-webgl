@@ -43,27 +43,33 @@ window.onload = function init() {
   colorUpdate();
   render();
 
-  // Handle mousedown event
-  canvas.addEventListener("mousedown", function(event) {
+  // Handle pointerdown event (mouse, touch or pen)
+  canvas.addEventListener("pointerdown", function(event) {
     // Start new line segment
-    if (!redraw) {
+    if (!redraw && event.isPrimary) {
+      // Keep receiving events if the pointer leaves the canvas
+      canvas.setPointerCapture(event.pointerId);
       points.push(computePoint(event, canvas));
       colors.push(color);
       redraw = true;
     }
   });
 
-  // Handle mouseup event
-  canvas.addEventListener("mouseup", function(event) {
+  // Handle pointerup and pointercancel events
+  function endLine(event) {
     // End line segment
-    points.push(computePoint(event, canvas));
-    colors.push(color);
-    redraw = false;
-  });
+    if (redraw && event.isPrimary) {
+      points.push(points[points.length-1]);
+      colors.push(color);
+      redraw = false;
+    }
+  }
+  canvas.addEventListener("pointerup", endLine);
+  canvas.addEventListener("pointercancel", endLine);
 
-  // Handle mousemove event
-  canvas.addEventListener("mousemove", function(event) {
-    if (redraw) {
+  // Handle pointermove event
+  canvas.addEventListener("pointermove", function(event) {
+    if (redraw && event.isPrimary) {
       // Compute and store new vertex
       points.push(computePoint(event, canvas));
       points.push(computePoint(event, canvas));
@@ -87,13 +93,12 @@ window.onload = function init() {
   document.getElementById("line-size").onchange = lineWidthUpdate;
 }
 
-// Compute mouse pointer location from event
+// Compute pointer location from event, in clip coordinates. The canvas can be
+// displayed at a different size than its drawing buffer.
 function computePoint(event, canvas) {
-  // var vertex = vec2(2 * event.clientX / canvas.width - 1,
-  //   2 * (canvas.height - event.clientY) / canvas.height - 1);
-  var rect = event.target.getBoundingClientRect();
-  var x = ((event.clientX - rect.left) - canvas.width/2)/(canvas.width/2);
-  var y = (canvas.height/2 - (event.clientY - rect.top))/(canvas.height/2);
+  var rect = canvas.getBoundingClientRect();
+  var x = 2 * (event.clientX - rect.left) / rect.width - 1;
+  var y = 1 - 2 * (event.clientY - rect.top) / rect.height;
   return vec2(x,y);
 }
 

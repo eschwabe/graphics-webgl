@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-  <title>Assignment 2: Painting with the Mouse</title>
-
-  <link rel="stylesheet" href="../common/grid.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painting with the mouse - WebGL experiments</title>
+  <meta name="description" content="Pick a color and drag on the canvas to draw.">
+  <link rel="icon" href="https://www.ericschwabe.com/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../common/style.css">
+  <script src="../common/theme.js"></script>
 
   <script id="vertex-shader" type="x-shader/x-vertex">
     attribute vec4 vPosition;
@@ -30,83 +32,56 @@
   <script type="text/javascript" src="../common/initShaders.js"></script>
   <script type="text/javascript" src="../common/MV.js"></script>
   <script type="text/javascript" src="mouse.js"></script>
-
 </head>
 
 <body>
-  <div class="container">
-    <div class="first">
-      <h2>Assignment2: Painting with the Mouse</h2>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="https://www.ericschwabe.com/">Eric Schwabe</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <p class="back"><a href="../">WebGL experiments</a></p>
+      <h1 class="page-title">Painting with the mouse</h1>
+      <p>Pick a color and drag on the canvas to draw.</p>
     </div>
 
-    <div class="first">
-      <div class="grid4">
-        <div class="first">
-          <div class="grid1">
-            <strong>Red</strong>
-          </div>
-          <div class="grid3">
-            <input id="range-red" style="width: 100%;" type="range" min="0" max="255"></input>
-          </div>
-        </div>
-
-        <div class="first">
-          <div class="grid1">
-            <strong>Green</strong>
-          </div>
-          <div class="grid3">
-            <input id="range-green" style="width: 100%;" type="range" min="0" max="255"></input>
-          </div>
-        </div>
-
-        <div class="first">
-          <div class="grid1">
-            <strong>Blue</strong>
-          </div>
-          <div class="grid3">
-            <input id="range-blue" style="width: 100%;" type="range" min="0" max="255"></input>
-          </div>
-        </div>
+    <div class="workspace workspace--small">
+      <div class="stage">
+        <canvas id="gl-canvas" class="paint" width="512" height="512">
+          Canvas not supported.
+        </canvas>
       </div>
-      <div class="grid4">
-        <div class="first">
-          <div class="grid4">
-            <div id="color-box" style="width: 50px; height: 50px; border-style: solid; border-width: 1px"></div>
+
+      <div class="controls">
+        <section>
+          <h2>Brush</h2>
+          <label class="field"><span>Red</span><input id="range-red" type="range" min="0" max="255"></label>
+          <label class="field"><span>Green</span><input id="range-green" type="range" min="0" max="255"></label>
+          <label class="field"><span>Blue</span><input id="range-blue" type="range" min="0" max="255"></label>
+          <div id="color-box" class="swatch"></div>
+          <label class="field"><span>Size</span>
+            <select id="line-size">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <div class="button-row">
+            <button class="button" type="button" onclick="clearScreen();">Clear</button>
           </div>
-        </div>
+        </section>
       </div>
     </div>
-    <div class="first">
-      <div class="grid1">
-        <strong>Size</strong>
-      </div>
-      <div class="grid1">
-        <select id="line-size">
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3" selected>3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
-        </select>
-      </div>
-      <div class="grid2">
-        <button style="width: 100px;" onclick="clearScreen();">Clear</button>
-      </div>
-    </div>
-
-
-    <div class="first">
-      <canvas id="gl-canvas" width="512" height="512" style="border-style: solid; border-width: 2px">
-        Canvas Not Supported!
-      </canvas>
-    </div>
-
-  </div>
+  </main>
 </body>
-
 </html>

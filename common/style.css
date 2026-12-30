@@ -1,0 +1,475 @@
+/* Page styles. The colors, type and header follow eschwabe/eschwabe.github.io,
+   so keep the tokens in step with _sass/_tokens.scss there. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f3f5;
+  --text: #17181c;
+  --text-muted: #5a5d66;
+  --border: #dcdde2;
+  --accent: #3434d6;
+  --accent-soft: #ebebfb;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.85rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.5vw, 2.6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --radius: 14px;
+  --header: 3.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* theme.js always sets data-theme, from the saved choice or the OS. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0f13;
+  --surface: #1b1c22;
+  --text: #f2f2f4;
+  --text-muted: #a9abb6;
+  --border: #33353e;
+  --accent: #ffe14d;
+  --accent-soft: #2a2818;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+main.container {
+  padding-block: var(--space-4);
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header);
+}
+
+.site-header__brand {
+  line-height: 1.15;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-header__brand:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  flex: none;
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.theme-toggle__moon,
+[data-theme="dark"] .theme-toggle__sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__moon {
+  display: block;
+}
+
+/* Page heading */
+
+.page-head {
+  margin-bottom: var(--space-4);
+}
+
+.page-head p {
+  max-width: 68ch;
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+}
+
+.page-head .back {
+  margin: 0 0 var(--space-1);
+  font-size: var(--step--1);
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* Assignment tiles */
+
+.tile-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tile img {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--surface);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.tile__body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.tile h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.tile h2 a {
+  color: var(--text);
+  font-weight: inherit;
+}
+
+/* Make the whole tile clickable via the title link. */
+.tile h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.tile h2 a:focus-visible {
+  outline: none;
+}
+
+.tile h2 a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tile,
+.tile h2 a {
+  transition: background 0.3s, color 0.2s;
+}
+
+.tile:hover {
+  background: var(--accent-soft);
+}
+
+.tile:hover h2 a {
+  color: var(--accent);
+}
+
+/* Margins, not a transform: a transform would shrink the title link's click
+   area from the whole tile to the title. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile h2 {
+    transition: margin 0.35s var(--ease);
+  }
+
+  .tile:hover h2 {
+    margin-right: -0.4rem;
+    margin-left: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile h2 a {
+    transition: none;
+  }
+}
+
+.tile p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+@media (min-width: 40rem) {
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile:first-child {
+    grid-column: span 2;
+  }
+
+  .tile:first-child h2 {
+    font-size: var(--step-2);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tile:first-child {
+    grid-row: span 2;
+  }
+}
+
+/* Assignment: canvas beside its controls */
+
+.workspace {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* The canvas stays in view while the controls scroll. */
+.stage {
+  position: sticky;
+  top: var(--header);
+  z-index: 1;
+  align-self: start;
+  padding-bottom: var(--space-2);
+  background: var(--bg);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  max-width: 50vh;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+@media (min-width: 48rem) {
+  .workspace {
+    grid-template-columns: minmax(0, calc(100vh - var(--header) - 2.75rem)) clamp(17rem, 30vw, 24rem);
+    gap: var(--space-5);
+  }
+
+  .workspace--small {
+    grid-template-columns: minmax(0, 32rem) clamp(17rem, 30vw, 24rem);
+  }
+
+  .stage {
+    top: calc(var(--header) + var(--space-2));
+  }
+
+  .stage canvas {
+    max-width: none;
+  }
+}
+
+/* Controls */
+
+.controls {
+  min-width: 0;
+  font-size: var(--step--1);
+}
+
+.controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls section + section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.controls h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.controls legend {
+  padding: var(--space-3) 0 var(--space-1);
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+}
+
+/* Without a value to show, the input fills the row. */
+.field > :nth-child(2):last-child {
+  grid-column: 2 / -1;
+}
+
+.field > span:first-child {
+  color: var(--text-muted);
+}
+
+.field input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+
+.field input[type="checkbox"] {
+  justify-self: start;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
+.controls input {
+  accent-color: var(--accent);
+}
+
+.field output {
+  min-width: 2.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls select,
+.button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.controls select {
+  width: 100%;
+  min-height: 2rem;
+}
+
+.button {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.controls select:hover,
+.button:hover {
+  border-color: var(--text-muted);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+
+/* Assignment 2 */
+
+.paint {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.swatch {
+  height: 2.25rem;
+  margin-block: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}

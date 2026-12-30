@@ -11,7 +11,7 @@ Live version: [www.ericschwabe.com/graphics-webgl](https://www.ericschwabe.com/g
 | `assignment3/` | Geometric CAD |
 | `assignment4/` | Lighting |
 | `assignment5/` | Texture mapping |
-| `common/` | Shared helpers: matrix math, shader loading and page styles |
+| `common/` | Shared helpers: matrix math, shader loading, page styles and theme |
 
 ## Run locally
 
@@ -25,4 +25,4 @@ There are no tests. CI checks the JavaScript syntax.
 
 ## License
 
-There is no license for the repository as a whole, because it includes course material. `common/webgl-utils.js` is copyright Google and carries its own license in the file.
+There is no license for the repository as a whole, because it includes course material. `common/webgl-utils.js` is copyright Google and carries its own license in the file. The Geist font in `common/fonts/` is under the SIL Open Font License.

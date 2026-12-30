@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-  <title>Assignment 4: Adding Lighting</title>
-
-  <link rel="stylesheet" href="../common/grid.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adding lighting - WebGL experiments</title>
+  <meta name="description" content="The CAD scene with two lights you can move and switch off.">
+  <link rel="icon" href="https://www.ericschwabe.com/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../common/style.css">
+  <script src="../common/theme.js"></script>
 
   <script id="vertex-shader" type="x-shader/x-vertex">
     attribute vec4 vPosition;
@@ -92,102 +94,57 @@
   <script type="text/javascript" src="../common/initShaders.js"></script>
   <script type="text/javascript" src="../common/MV.js"></script>
   <script type="text/javascript" src="cad.js"></script>
-
 </head>
 
 <body>
-<div class="container">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="https://www.ericschwabe.com/">Eric Schwabe</a>
+    </div>
+  </header>
 
-  <h2>Assignment 4: Adding Lighting</h2>
+  <main class="container">
+    <div class="page-head">
+      <p class="back"><a href="../">WebGL experiments</a></p>
+      <h1 class="page-title">Adding lighting</h1>
+      <p>The CAD scene with two lights you can move and switch off.</p>
+    </div>
 
-  <div class="first">
-    <!-- Controls -->
-    <div class="border grid4">
-
-      <!-- Camera -->
-      <div class="first">
-        <div class="grid4">
-          <h3>Camera</h3>
-          <div class="first">
-            <div class="grid1">
-              <strong>Auto</strong>
-            </div>
-            <div class="grid3">
-              <input id="camera-auto-rotate" type="checkbox" checked></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Rotate</strong>
-            </div>
-            <div class="grid3">
-              <input id="camera-rotation" style="width: 100%;" type="range" value="0" step="0.1" min="-180" max="180"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Zoom</strong>
-            </div>
-            <div class="grid3">
-              <input id="camera-radius" style="width: 100%;" type="range" value="30" step="0.1" min="5" max="100"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Angle</strong>
-            </div>
-            <div class="grid3">
-              <input id="camera-angle" style="width: 100%;" type="range" value="67" step="0.1" min="0.1" max="179"></input>
-            </div>
-          </div>
-        </div>
+    <div class="workspace">
+      <div class="stage">
+        <canvas id="gl-canvas" width="1024" height="1024">
+          Canvas not supported.
+        </canvas>
       </div>
 
-      <!-- Objects -->
-      <div class="first section">
-        <div class="grid4">
-          <h3>Objects</h3>
-          <div class="first">
-            <div class="grid1">
-              <strong>Create</strong>
-            </div>
-            <div class="grid3">
-              <button id="object-add">Add New Object</button>
-            </div>
+      <div class="controls">
+        <section>
+          <h2>Camera</h2>
+          <label class="field"><span>Auto-rotate</span><input id="camera-auto-rotate" type="checkbox" checked></label>
+          <label class="field"><span>Rotate</span><input id="camera-rotation" type="range" value="0" step="0.1" min="-180" max="180"></label>
+          <label class="field"><span>Zoom</span><input id="camera-radius" type="range" value="30" step="0.1" min="5" max="100"></label>
+          <label class="field"><span>Angle</span><input id="camera-angle" type="range" value="67" step="0.1" min="0.1" max="179"></label>
+        </section>
+        <section>
+          <h2>Objects</h2>
+          <div class="button-row">
+            <button class="button" id="object-add" type="button">Add new object</button>
           </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Select</strong>
-            </div>
-            <div class="grid3">
-              <select id="object-list">
-                <option value="0">Object 1</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="first">
-        <div class="grid4">
-          <h4 class="section-header">Attributes</h4>
-          <div class="first">
-            <div class="grid1">
-              <strong>Shape</strong>
-            </div>
-            <div class="grid3">
+          <label class="field"><span>Select</span>
+            <select id="object-list">
+              <option value="0">Object 1</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Attributes</legend>
+            <label class="field"><span>Shape</span>
               <select id="object-type">
                 <option value="0">Sphere</option>
                 <option value="1">Cone</option>
                 <option value="2">Cylinder</option>
               </select>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Color</strong>
-            </div>
-            <div class="grid3">
+            </label>
+            <label class="field"><span>Color</span>
               <select id="object-color">
                 <option value="0">Black</option>
                 <option value="1">Red</option>
@@ -198,169 +155,45 @@
                 <option value="6">Cyan</option>
                 <option value="7">Grey</option>
               </select>
-            </div>
-          </div>
-        </div>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Translate</legend>
+            <label class="field"><span>X</span><input id="translate-x" type="range" step=".25" min="-10" max="10"></label>
+            <label class="field"><span>Y</span><input id="translate-y" type="range" step=".25" min="-10" max="10"></label>
+            <label class="field"><span>Z</span><input id="translate-z" type="range" step=".25" min="-10" max="10"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Rotate</legend>
+            <label class="field"><span>X</span><input id="rotate-x" type="range" min="-180" max="180"></label>
+            <label class="field"><span>Y</span><input id="rotate-y" type="range" min="-180" max="180"></label>
+            <label class="field"><span>Z</span><input id="rotate-z" type="range" min="-180" max="180"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Scale</legend>
+            <label class="field"><span>X</span><input id="scale-x" type="range" value="1" step="0.1" min="1" max="5"></label>
+            <label class="field"><span>Y</span><input id="scale-y" type="range" value="1" step="0.1" min="1" max="5"></label>
+            <label class="field"><span>Z</span><input id="scale-z" type="range" value="1" step="0.1" min="1" max="5"></label>
+          </fieldset>
+        </section>
+        <section>
+          <h2>Lighting</h2>
+          <label class="field"><span>Select</span>
+            <select id="light-list">
+              <option value="0">Light 1</option>
+              <option value="1">Light 2</option>
+            </select>
+          </label>
+          <label class="field"><span>Enable</span><input id="light-enabled" type="checkbox" checked></label>
+          <fieldset>
+            <legend>Position</legend>
+            <label class="field"><span>X</span><input id="light-x" type="range" value="25" step="0.1" min="-50" max="50"></label>
+            <label class="field"><span>Y</span><input id="light-y" type="range" value="25" step="0.1" min="-50" max="50"></label>
+            <label class="field"><span>Z</span><input id="light-z" type="range" value="25" step="0.1" min="-50" max="50"></label>
+          </fieldset>
+        </section>
       </div>
-
-      <div class="first">
-        <div class="grid4">
-          <h4 class="section-header">Translate</h4>
-          <div class="first">
-            <div class="grid1">
-              <strong>X</strong>
-            </div>
-            <div class="grid3">
-              <input id="translate-x" style="width: 100%;" type="range" step=".25" min="-10" max="10"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Y</strong>
-            </div>
-            <div class="grid3">
-              <input id="translate-y" style="width: 100%;" type="range" step=".25" min="-10" max="10"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Z</strong>
-            </div>
-            <div class="grid3">
-              <input id="translate-z" style="width: 100%;" type="range" step=".25" min="-10" max="10"></input>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="first">
-        <div class="grid4">
-          <h4 class="section-header">Rotate</h4>
-          <div class="first">
-            <div class="grid1">
-              <strong>X</strong>
-            </div>
-            <div class="grid3">
-              <input id="rotate-x" style="width: 100%;" type="range" min="-180" max="180"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Y</strong>
-            </div>
-            <div class="grid3">
-              <input id="rotate-y" style="width: 100%;" type="range" min="-180" max="180"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Z</strong>
-            </div>
-            <div class="grid3">
-              <input id="rotate-z" style="width: 100%;" type="range" min="-180" max="180"></input>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="first">
-        <div class="grid4">
-          <h4 class="section-header">Scale</h4>
-          <div class="first">
-            <div class="grid1">
-              <strong>X</strong>
-            </div>
-            <div class="grid3">
-              <input id="scale-x" style="width: 100%;" type="range" value="1" step="0.1" min="1" max="5"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Y</strong>
-            </div>
-            <div class="grid3">
-              <input id="scale-y" style="width: 100%;" type="range" value="1" step="0.1" min="1" max="5"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Z</strong>
-            </div>
-            <div class="grid3">
-              <input id="scale-z" style="width: 100%;" type="range" value="1" step="0.1" min="1" max="5"></input>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Lighting -->
-      <div class="first section">
-        <div class="grid4">
-          <h3>Lighting</h3>
-          <div class="first">
-            <div class="grid1">
-              <strong>Select</strong>
-            </div>
-            <div class="grid3">
-              <select id="light-list">
-                <option value="0">Light 1</option>
-                <option value="1">Light 2</option>
-              </select>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Enable</strong>
-            </div>
-            <div class="grid3">
-              <input id="light-enabled" type="checkbox" checked></input>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="first">
-        <div class="grid4">
-          <h4 class="section-header">Position</h4>
-          <div class="first">
-            <div class="grid1">
-              <strong>X</strong>
-            </div>
-            <div class="grid3">
-              <input id="light-x" style="width: 100%;" type="range" value="25" step="0.1" min="-50" max="50"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Y</strong>
-            </div>
-            <div class="grid3">
-              <input id="light-y" style="width: 100%;" type="range" value="25" step="0.1" min="-50" max="50"></input>
-            </div>
-          </div>
-          <div class="first">
-            <div class="grid1">
-              <strong>Z</strong>
-            </div>
-            <div class="grid3">
-              <input id="light-z" style="width: 100%;" type="range" value="25" step="0.1" min="-50" max="50"></input>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    <!-- End Controls -->
     </div>
-
-    <!-- Display -->
-    <div class="grid8">
-      <canvas id="gl-canvas" class="border" width="1024" height="1024">
-        Canvas Not Supported!
-      </canvas>
-    </div>
-
-  </div>
-</div>
-
+  </main>
 </body>
-
 </html>
